@@ -938,8 +938,7 @@ a:hover {
 
 /* Fillers (marine-life.html, "<zone>-filler"): sea life in the empty space a
    section's own layout leaves. .side-art fills what is left of Experience's
-   side column; .band-art is the band between the research papers' right edge
-   and the depth gauge. Shown on the same screens as the gauge. */
+   side column. Shown on the same screens as the gauge. */
 .side-art {
   position: relative;
   flex: 1;
@@ -959,15 +958,6 @@ a:hover {
   .filler--squid {
     display: none;
   }
-}
-
-.band-art {
-  position: absolute;
-  top: 0;
-  right: 98px;
-  bottom: 0;
-  left: calc((100% - 1140px) / 2 + 872px);
-  pointer-events: none;
 }
 
 .filler {
@@ -1017,8 +1007,7 @@ a:hover {
 }
 
 @media (max-width: 1319px) {
-  .side-art,
-  .band-art {
+  .side-art {
     display: none;
   }
 }
@@ -1553,11 +1542,14 @@ a:hover {
   margin-left: 0.3em;
   vertical-align: -0.06em;
   color: var(--accent-on-light);
-  transition: transform 0.25s ease;
+  transition: color 0.2s ease, transform 0.25s ease;
 }
 
-.timeline__summary:hover .timeline__title {
-  color: var(--accent-on-light);
+/* Pointing at an entry turns its title, chevron and all, the sun's yellow,
+   like the menu at the top. */
+.timeline__summary:hover .timeline__title,
+.timeline__summary:hover .timeline__title .icon {
+  color: var(--accent);
 }
 
 .timeline__summary:hover .timeline__title .icon {
@@ -1857,12 +1849,10 @@ a:hover {
 
 /* 10. Research papers ------------------------------------------------------- */
 
-/* Narrower than the page, so the abstracts read at a comfortable line length
-   and fill their cards. */
+/* The papers fill the page's width. */
 .papers {
   display: grid;
   gap: 20px;
-  max-width: 840px;
   margin: 0;
   padding: 0;
   list-style: none;
