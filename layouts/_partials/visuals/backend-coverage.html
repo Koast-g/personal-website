@@ -1,0 +1,58 @@
+{{- /*
+The table beside the Testing strategies write-up (set with
+`diagram: "backend-coverage"` in its front matter). The coverage numbers are
+from the backend coverage report on UniCab's main branch (the Backend coverage
+run of Dec 4, 2026, commit e60dc51); the test counts are from the repo's
+CodeBase/Supabase/tests/ folder. If the report changes, change them together.
+*/ -}}
+<figure class="covstats">
+  <figcaption class="covstats__head">
+    <span class="covstats__tag">Backend: plpgsql_check</span>
+    <span class="covstats__title">What the tests cover</span>
+    <span class="covstats__when">UniCab’s main branch, December 4, 2026</span>
+  </figcaption>
+
+  <dl class="covstats__tiles">
+    <div class="covstats__tile">
+      <dt>Backend tests</dt>
+      <dd>400</dd>
+    </div>
+    <div class="covstats__tile">
+      <dt>Written by me</dt>
+      <dd>167</dd>
+    </div>
+    <div class="covstats__tile">
+      <dt>Refusal checks</dt>
+      <dd>183</dd>
+    </div>
+  </dl>
+
+  <table class="covstats__table">
+    <caption>Coverage</caption>
+    <thead>
+      <tr><th scope="col">Measure</th><th scope="col">Run</th><th scope="col">Share</th></tr>
+    </thead>
+    <tbody>
+      <tr style="--p: 95%">
+        <th scope="row">Statements<span class="covstats__bar" aria-hidden="true"></span></th>
+        <td>339 of 356</td>
+        <td class="covstats__pct">95%</td>
+      </tr>
+      <tr style="--p: 92%">
+        <th scope="row">Branches<span class="covstats__bar" aria-hidden="true"></span></th>
+        <td>186 of 203</td>
+        <td class="covstats__pct">92%</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="covstats__group">
+    <span class="covstats__label">Fully covered (100%)</span>
+    <ul class="covstats__chips">
+      <li>Seat counting</li>
+      <li>Ride cancellations</li>
+      <li>Rider removal</li>
+      <li>Checking new rides</li>
+    </ul>
+  </div>
+</figure>

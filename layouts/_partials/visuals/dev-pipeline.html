@@ -1,0 +1,42 @@
+{{- /*
+An artifact for the Infrastructure write-up (`artifact:` in its front matter):
+the tools a backend change goes through, from the editor to the live
+database, and which steps run by themselves. Every label is real text.
+*/ -}}
+<figure class="pipeline">
+  <figcaption class="pipeline__head">
+    <span class="pipeline__tag">From my laptop to the live database</span>
+    <span class="pipeline__title">The tools behind every backend change</span>
+  </figcaption>
+
+  <ol class="pipeline__steps">
+    <li class="pipeline__step">
+      <span class="pipeline__stage">1. Write</span>
+      <span class="pipeline__tool">Code editor and Claude Code</span>
+      <span class="pipeline__what">SQL migrations, tests and workflows</span>
+    </li>
+    <li class="pipeline__step">
+      <span class="pipeline__stage">2. Share</span>
+      <span class="pipeline__tool">Git and GitHub</span>
+      <span class="pipeline__what">Every change goes up as a pull request that my project partner(s) reviews</span>
+    </li>
+    <li class="pipeline__step">
+      <span class="pipeline__stage">3. Check</span>
+      <span class="pipeline__tool">GitHub Actions</span>
+      <span class="pipeline__what">Runs every backend test, and builds a fresh database from all the migrations with the Supabase CLI</span>
+      <span class="pipeline__mode">Automatic</span>
+    </li>
+    <li class="pipeline__step">
+      <span class="pipeline__stage">4. Deploy</span>
+      <span class="pipeline__tool">psql or the SQL Editor</span>
+      <span class="pipeline__what">Once approved, the migration runs on the team’s Supabase; a rollback file can undo it</span>
+      <span class="pipeline__mode pipeline__mode--hand">By hand</span>
+    </li>
+    <li class="pipeline__step">
+      <span class="pipeline__stage">5. Live</span>
+      <span class="pipeline__tool">Supabase</span>
+      <span class="pipeline__what">PostgreSQL 17 serves the app, and pg_cron runs the hourly clean-up job</span>
+      <span class="pipeline__mode">Automatic</span>
+    </li>
+  </ol>
+</figure>

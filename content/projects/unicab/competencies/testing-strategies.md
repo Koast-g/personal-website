@@ -1,0 +1,9 @@
+---
+title: "Testing strategies"
+kind: "UniCab, CSC-324, Basic, Verification"
+diagram: "backend-coverage"
+---
+
+My responsibilities in testing were centered around UniCab’s backend, particularly the Supabase code. As part of my testing strategy, I use pytest to test this component of our project. I wrote 167 of the project’s 400 backend tests across 11 files. These tests can be found in `CodeBase/Supabase/tests/`. I also built the coverage tool, `CodeBase/Supabase/coverage/backend_coverage.py`, which uses plpgsql_check to see how much of the database code our tests cover. The results show that the tests execute 95% of statements and 92% of branches, while calling all 53 of our functions. The most important rules in our backend, including seat counting, ride cancellations, rider removal, and checking new rides, have 100% coverage. On the other hand, the least covered areas are first-time setup, posting a round trip, and requesting a seat, with coverage between 75% and 87%.
+
+Most of my tests are integration tests that interact with the real API. They sign in test students using the same process as the application and verify what these students can or cannot do. We have 183 checks that the database correctly rejects invalid requests. I also spent time writing time-based tests that wait for a ride to leave, and a concurrency test in which a driver accepts two requests for the final seat at the same moment, and only one of them succeeds. So why do we not have 100% coverage? The remaining 17 uncovered lines are mostly backup checks that the API cannot reach. For instance, the database checks whether a user is signed in, even though the database’s permissions already turn away logged-out users before those checks can run. Furthermore, the check for whether a profile exists can never fail, because every account receives one during registration. The other five lines handle rare error cases, such as an invalid ride ID or a missing date of birth.

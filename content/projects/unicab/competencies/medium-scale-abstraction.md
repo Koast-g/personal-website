@@ -1,6 +1,6 @@
 ---
 title: "Medium-scale abstraction"
-kind: "UniCab · CSC-324 · Basic · Development"
+kind: "UniCab, CSC-324, Basic, Development"
 ---
 
 ## The code

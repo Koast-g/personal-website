@@ -1,6 +1,9 @@
 ---
 title: "Competencies"
-kind: "UniCab · CSC-324"
+kind: "UniCab, CSC-324"
+# Every competency page uses the full width of the page (see .article__body--wide).
+cascade:
+  wide: true
 # The competencies, by level and area. Each card links to its write-up: a page
 # in this folder named after the competency in lowercase, spaces as dashes
 # (for example  medium-scale-abstraction.md  or  self-learning.md), or else a

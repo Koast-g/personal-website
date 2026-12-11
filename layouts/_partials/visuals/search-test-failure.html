@@ -1,0 +1,26 @@
+{{- /*
+The test failure under the Testing infrastructure write-up (set with
+`artifact: "search-test-failure"` in its front matter): the real pytest output
+from November 12, 2026, when a ride search test caught the 12,437-mile
+distance bug before PR #95 was opened. The text is copied from that run; only
+the lines in between (the rest of the traceback) are left out.
+*/ -}}
+<figure class="termcard">
+  <figcaption class="termcard__head">
+    <span class="termcard__tag">pytest: November 12, 2026</span>
+    <span class="termcard__title">The test that caught it</span>
+  </figcaption>
+
+  <div class="termcard__window">
+    <div class="termcard__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <pre class="termcard__out"><code><span class="termcard__cmd">$ python3 -m pytest tests/test_ride_search.py -q -rfE</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__src">        self.assertIn(self.ids["text_name"], hits)</span>
+<span class="termcard__src">&gt;       self.assertIsNone(hits[self.ids["text_name"]]["distance_miles"])</span>
+<span class="termcard__err">E       AssertionError: 12436.9369970313 is not None</span>
+
+<span class="termcard__dim">tests/test_ride_search.py:198: AssertionError</span>
+<span class="termcard__fail">FAILED</span> tests/test_ride_search.py::DestinationTests::test_without_a_map_position_a_place_matches_by_name
+<span class="termcard__fail">1 failed</span>, <span class="termcard__pass">13 passed</span> in 19.23s</code></pre>
+  </div>
+</figure>

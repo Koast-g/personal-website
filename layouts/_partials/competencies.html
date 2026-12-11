@@ -17,7 +17,7 @@ else a PDF in static/documents/competencies/ named <level key>-<competency>.pdf
   {{- range .areas }}{{ with .items }}{{ $count = add $count (len .) }}{{ end }}{{ end }}
   <section class="comp-level reveal" aria-labelledby="level-{{ .key }}">
     <header class="comp-level__head">
-      <p class="eyebrow">{{ len .areas }} areas · {{ if $count }}{{ $count }} competencies{{ else }}to be decided{{ end }}</p>
+      <p class="eyebrow">{{ len .areas }} areas, {{ if $count }}{{ $count }} competencies{{ else }}to be decided{{ end }}</p>
       <h2 class="comp-level__title" id="level-{{ .key }}">{{ .name }}</h2>
     </header>
     <div class="comp-areas">

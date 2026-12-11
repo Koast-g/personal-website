@@ -1,0 +1,29 @@
+{{- /*
+An artifact for the Infrastructure write-up (`artifact:` in its front matter):
+the real terminal output from October 13, 2026, when a feed test failed
+because the database's clock ran about 2.5 seconds ahead of the laptop. The
+outputs are copied from that day's runs; the lines starting with # are notes.
+*/ -}}
+<figure class="termcard">
+  <figcaption class="termcard__head">
+    <span class="termcard__tag">pytest and psql: October 13, 2026</span>
+    <span class="termcard__title">When the database’s clock ran ahead</span>
+  </figcaption>
+
+  <div class="termcard__window">
+    <div class="termcard__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <pre class="termcard__out"><code><span class="termcard__cmd">$ python -m pytest -q</span>
+<span class="termcard__err">E   AssertionError: False is not true : Expected success, got &lt;Response 400: {"code":"P0001","details":null,"hint":null,"message":"Departure time must be in the future"}&gt;</span>
+<span class="termcard__fail">FAILED</span> tests/test_feed.py::RideFeedReadTests::test_past_rides_are_excluded_but_still_readable
+<span class="termcard__fail">1 failed</span>, <span class="termcard__pass">121 passed</span> in 95.35s (0:01:35)
+
+<span class="termcard__dim"># compare the database’s clock with the laptop’s, using psql</span>
+DB   now():   2026-10-13 22:43:58.205332+00
+skew (DB - Mac) seconds:
+<span class="termcard__err">2.468372</span>
+
+<span class="termcard__dim"># the fix, commit 66d55eb: a 10-second margin and a 13-second wait</span>
+<span class="termcard__cmd">$ python -m pytest -q</span>
+<span class="termcard__pass">122 passed</span> in 109.12s (0:01:49)</code></pre>
+  </div>
+</figure>
