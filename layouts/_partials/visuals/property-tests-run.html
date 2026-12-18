@@ -1,0 +1,51 @@
+{{- /*
+An artifact in the Testing technologies write-up, after the paragraph about the
+scale of the tests (`{{< visual "property-tests-run" >}}`): the real output of
+the full-size run on GitHub Actions, December 17, 2026 (the "Property tests, at
+full size" workflow, run 50227831894, on pull request #112 at commit 979cb7d),
+from the log the run uploads. The text is copied from that log; only the lines
+in between are left out (…): the 19 PASSED and XFAIL lines, the other 18 tests'
+statistics, and two events Hypothesis adds about its own retried and abandoned
+draws.
+*/ -}}
+<figure class="termcard">
+  <figcaption class="termcard__head">
+    <span class="termcard__title">The full-size run</span>
+  </figcaption>
+
+  <div class="termcard__window">
+    <div class="termcard__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <pre class="termcard__out"><code><span class="termcard__cmd">$ python -m pytest property_tests -v -rxX --hypothesis-profile=ci --hypothesis-show-statistics</span>
+<span class="termcard__dim">…</span>
+hypothesis profile 'ci' -&gt; database=None, deadline=None, print_blob=True, max_examples=200, derandomize=True, suppress_health_check=(HealthCheck.too_slow,)
+<span class="termcard__dim">…</span>
+collecting ... collected 19 items
+<span class="termcard__dim">…</span>
+============================ Hypothesis Statistics =============================
+
+property_tests/test_booking_state_machine.py::BookingProperties::runTest:
+
+  - during generate phase (48.56 seconds):
+    - Typical runtimes: ~ 5-284 ms, of which ~ 0-14 ms in data generation
+    - <span class="termcard__pass">200 passing</span>, 0 failing, and 61 invalid test cases
+    - Events:
+      <span class="termcard__dim">…</span>
+      * 44.44%, a request was accepted
+      * 31.03%, a request asked for more seats than were left
+      * 25.67%, a ride filled up
+      * 24.52%, a ride was cancelled with riders on it
+      * 21.84%, a rider cancelled their seat
+      * 16.48%, a rider who had left asked again
+      * 13.79%, a declined or removed rider asked again
+      * 12.26%, a removal note was refused
+      * 11.11%, a rider was removed
+      <span class="termcard__dim">…</span>
+
+  - Stopped because settings.max_examples=200
+<span class="termcard__dim">…</span>
+=========================== short test summary info ============================
+XFAIL property_tests/test_search_helper_properties.py::DistanceProperties::test_every_position_a_ride_accepts_has_a_distance - Postgres stops with 'value out of range: underflow' when a coordinate is tiny, e.g. 5e-324
+XFAIL property_tests/test_search_helper_properties.py::MatchingProperties::test_places_with_nothing_in_common_do_not_match - An empty place name matches every search: in Postgres, strpos(name, '') is 1
+=================== <span class="termcard__pass">17 passed</span>, 2 xfailed in 75.99s (0:01:15) ===================</code></pre>
+  </div>
+</figure>

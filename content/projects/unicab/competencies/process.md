@@ -1,0 +1,11 @@
+---
+title: "Process"
+kind: "UniCab, CSC-324, Basic, Engineering"
+artifact: "retrospectives"
+---
+
+Our team used a few software engineering practices to organize the work and distribute it fairly among all the members. First, we worked in sprints, setting new project goals each week. Each of these sprints was followed by a retrospective where we discussed whether we met our goals, what needed to change in our backlog, and how we could improve our workflow. Second, for three months, we held meetings twice a week, where we updated tasks and assigned new responsibilities using GitHub Issues. Since each team member was primarily responsible for a particular area of the application (e.g., the backend, the front end, or messaging), we created separate branches and pull requests so we could review each other’s work before merging it into the main branch. We also set up automated checks that ran on our pull requests, including backend tests, code coverage, front-end tests, and linting.
+
+While working on this project, we followed these practices consistently, although not always perfectly. We merged 42 of our 44 pull requests and closed all of our GitHub issues. However, even though we were expected to review each other’s pull requests, we didn’t really document our feedback on GitHub (only 4 of our 44 pull requests have written comments or reviews); most of it was given in person during our meetings. We also closed some issues a little too early. For instance, issue #58 (riders who withdrew a request couldn’t request the ride again) was closed on Oct 28, but the backend fix came on Nov 2 in my PR #80, and the app-side fix on Nov 6.
+
+One of the bigger challenges we faced was that all team members had to shift their focus to our course priorities (the competencies) and to setting up portfolio websites. Because of this shift, we were unable to spend as much time on the development of the application. Therefore, the work became a bit more individual than collaborative (though not entirely). Another challenge was our one shared database, which required manual updates and sometimes contained leftover test data from interrupted test runs. My personal challenge was that I have an old Mac with very little RAM, so running Xcode on it was practically impossible.

@@ -1,0 +1,21 @@
+{{- /*
+The artifact under a write-up built on outside sources (`artifact: "sources"`):
+the sources listed in the page's front matter (`sources:`), each on its own
+line, like a reference list: the citation, then its link. A citation may use
+Markdown for italics (*Title*), as APA style asks for the titles of reports and
+web pages.
+*/ -}}
+{{- with .Params.sources }}
+<figure class="sources">
+  <figcaption class="sources__title">Sources</figcaption>
+
+  <ul class="sources__list">
+    {{- range . }}
+    <li class="sources__item">
+      {{ .cite | markdownify }}
+      <a class="sources__link" href="{{ .url }}" target="_blank" rel="noopener">{{ .url }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</figure>
+{{- end }}

@@ -1,0 +1,43 @@
+{{- /*
+The artifact under the Ideation write-up (`artifact: "personas"`): the three
+persona cards from the team's project pitch in September 2026 (Deliverables/
+ProjectPitch/UniCab_Pitch_Deck.pptx, slides 10 to 12). Each card holds what the
+block on the left of its slide said, drawn in the site's colors. The slides
+showed the interviewees' photos and real names, so the cards leave both out: an
+icon takes the photo's place, and the persona's title is the card's name.
+*/ -}}
+{{- $personas := slice
+  (dict "role" "Rider" "name" "The Comfort-Seeker" "art" "shield" "facts" (slice
+    (dict "icon" "plane" "text" "Trips: holidays and breaks")
+    (dict "icon" "users" "text" "Relies on friends; shuttle for the airport")
+    (dict "icon" "dollar" "text" "Happy to pay at the time of the ride")
+    (dict "icon" "id-card" "text" "Needs proof the driver is a verified student and a good driver")))
+  (dict "role" "Rider" "name" "The Best-Deal Seeker" "art" "tag" "facts" (slice
+    (dict "icon" "cart" "text" "Breaks plus weekly groceries")
+    (dict "icon" "route" "text" "~2 trips/month off campus, 1/week in town")
+    (dict "icon" "volume-x" "text" "Strong preference for quiet rides")
+    (dict "icon" "phone" "text" "Doesn’t need a built-in map — Google Maps is fine")))
+  (dict "role" "Driver" "name" "The Communal Driver" "art" "steering-wheel" "facts" (slice
+    (dict "icon" "car" "text" "Uses their car for every trip")
+    (dict "icon" "hand-heart" "text" "Already drives other Grinnellians")
+    (dict "icon" "fuel" "text" "Wants gas help, not profit")
+    (dict "icon" "map-pin" "text" "Needs obvious pickup / drop-off")))
+}}
+<figure class="personas">
+  <figcaption class="personas__title">Three personas from our interviews</figcaption>
+
+  <ol class="personas__grid">
+    {{- range $i, $p := $personas }}
+    <li class="persona">
+      <span class="persona__art">{{ partial "icon.html" $p.art }}</span>
+      <span class="persona__role">Persona {{ add $i 1 }} of {{ len $personas }}: {{ $p.role }}</span>
+      <span class="persona__name">{{ $p.name }}</span>
+      <ul class="persona__facts">
+        {{- range $p.facts }}
+        <li><span class="persona__icon">{{ partial "icon.html" .icon }}</span>{{ .text }}</li>
+        {{- end }}
+      </ul>
+    </li>
+    {{- end }}
+  </ol>
+</figure>

@@ -42,7 +42,11 @@ levels:
           - name: "Domain-specific architecture"
       - name: "Verification"
         items:
-          - name: "Advanced testing strategies"
+          - name: "Testing technologies"
       - name: "Design"
+        items:
+          - name: "Payments, safety, and legal liability"
       - name: "Engineering"
+        items:
+          - name: "Quality"
 ---

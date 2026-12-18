@@ -1,0 +1,55 @@
+{{- /*
+The artifact under the Collaboration write-up (`artifact: "round-trip-thread"`):
+how round-trip booking was designed on GitHub, in the order it happened
+(UniCab repo, Oct 28 to Nov 6, 2026). Nicole's words are quoted exactly, from
+her comment on issue #59 and from PR #86; the rest sums up the issue and the
+two pull requests. People show as initials on the line, not photos.
+*/ -}}
+<figure class="thread">
+  <figcaption class="thread__title">Designing round trips together, on GitHub</figcaption>
+
+  <ol class="thread__events">
+    <li class="thread__event">
+      <span class="thread__avatar thread__avatar--me" aria-hidden="true">K</span>
+      <div class="thread__card">
+        <p class="thread__meta"><span><b>Kostiantyn</b> opened issue #59</span><time datetime="2026-10-28">Oct 28</time></p>
+        <p class="thread__name">{{ partial "icon.html" "issue" }}Add one-leg scheduling</p>
+        <p class="thread__text">Riders should be able to book just one leg of a round trip: the way there or the way back.</p>
+      </div>
+    </li>
+
+    <li class="thread__event">
+      <span class="thread__avatar" aria-hidden="true">N</span>
+      <div class="thread__card">
+        <p class="thread__meta"><span><b>Nicole</b> commented on #59</span><time datetime="2026-10-28">Oct 28</time></p>
+        <blockquote class="thread__quote">I’d suggest we put the leg on the booking itself (both / outbound / return) and count seats separately for each leg. With the leg on the booking, cancelling is just removing one booking. Please think how to handle the “full” status, since it would be per leg.</blockquote>
+      </div>
+    </li>
+
+    <li class="thread__event">
+      <span class="thread__avatar thread__avatar--me" aria-hidden="true">K</span>
+      <div class="thread__card">
+        <p class="thread__meta"><span><b>Kostiantyn</b> opened pull request #84</span><time datetime="2026-11-04">Nov 4</time></p>
+        <p class="thread__name">{{ partial "icon.html" "pull-request" }}Backend: book one leg of a round trip (seats per leg)</p>
+        <ul class="thread__points">
+          <li>{{ partial "icon.html" "check" }}The leg goes on the booking: both, the way there or the way back.</li>
+          <li>{{ partial "icon.html" "check" }}Seats are counted separately for each leg.</li>
+          <li>{{ partial "icon.html" "check" }}A ride is full only when no leg has a seat left.</li>
+          <li>{{ partial "icon.html" "check" }}39 new tests.</li>
+        </ul>
+        <p class="thread__merged">{{ partial "icon.html" "merge" }}<span>Merged by <b>Nicole</b>, Nov 5</span></p>
+      </div>
+    </li>
+
+    <li class="thread__event">
+      <span class="thread__avatar" aria-hidden="true">N</span>
+      <div class="thread__card">
+        <p class="thread__meta"><span><b>Nicole</b> opened pull request #86</span><time datetime="2026-11-05">Nov 5</time></p>
+        <p class="thread__name">{{ partial "icon.html" "pull-request" }}Backend: round trips as two linked one-way rides</p>
+        <p class="thread__text">Each leg becomes an ordinary one-way ride, so requesting, accepting, cancelling and chat cards work for each leg with no new code.</p>
+        <blockquote class="thread__quote">Please review the SQL before anyone runs it.</blockquote>
+        <p class="thread__merged">{{ partial "icon.html" "merge" }}<span>Reviewed and merged by <b>Kostiantyn</b>, Nov 6</span></p>
+      </div>
+    </li>
+  </ol>
+</figure>

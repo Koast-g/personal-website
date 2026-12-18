@@ -1,6 +1,7 @@
 ---
 title: "Ideation"
 kind: "UniCab, CSC-324, Basic, Design"
+artifact: "personas"
 ---
 
 When exploring potential approaches and solutions to students’ transportation needs, we used a few human-centered design techniques. While interviewing my roommate, we observed them booking rides through Uber and asked them to draw their ideal ride-sharing app. Additionally, based on our interviews, we created three user personas representing the most essential needs of Grinnell drivers and riders.
