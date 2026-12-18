@@ -1,0 +1,9 @@
+---
+title: "Prototyping"
+kind: "UniCab, CSC-324, Basic, Design"
+artifact: "paper-prototype"
+---
+
+With our prototypes, we wanted to answer three main design questions: Could students easily distinguish between rides being offered and rides being requested? Could both riders and drivers understand how to arrange a ride? And what information would students need to feel comfortable committing to a ride? In order to answer these questions, we first created a paper prototype, which included eight hand-drawn phone screens (the ride feed, ride cards, search, account screens, and options for offering, requesting, and accepting rides). On top of those screens, we used sticky notes to represent error messages and situations that could occur while using the app. In doing so, we were able to test different edge cases without writing any code. Afterwards, we designed a Canva prototype (an online version), which demonstrated more of the main experiences riders and drivers could have in our app. That included signing in, finding rides, offering rides, managing requests, and communicating through in-app chat.
+
+Through this process, we were able to put our initial design ideas in front of potential users and evaluate how well the interface my team and I had envisioned addressed users’ needs before moving into implementation. The user studies were incredibly helpful, especially in showing that users need a clear distinction between ride offers and requests, a visual explanation of how to offer and request rides, and an intuitive process for finding the rides they want. Another important design decision that came out of the study was to separate the rider and driver experiences. For example, riders should not see ride requests posted by other riders because they are not eligible to fulfill those requests themselves.

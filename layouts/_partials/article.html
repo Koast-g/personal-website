@@ -16,7 +16,7 @@ the way back (breadcrumbs), the title and the details, then the text.
     </div>
     {{ partial "waves.html" . }}
   </header>
-  <div class="container article__body">
+  <div class="container article__body{{ if .Params.wide }} article__body--wide{{ end }}">
     {{- /* A competency page's sample: where it is in the project. */}}
     {{ partial "sample.html" . }}
     {{- with .Content }}
@@ -36,6 +36,24 @@ the way back (breadcrumbs), the title and the details, then the text.
     </div>
     {{- end }}
     {{- end }}
+    {{- if and (not .Content) .Params.diagram }}
+    {{- /* A diagram whose text isn't written yet: shown on its own until the text comes. */}}
+    <aside class="article__diagram">
+      {{ partial (printf "visuals/%s.html" .Params.diagram) . }}
+    </aside>
+    {{- end }}
+    {{- with .Params.artifact }}
+    {{- /* A page with artifacts (front matter `artifact:`, one name or a list, each a partial in _partials/visuals/) shows them under the text, as wide as the text. */}}
+    {{- $names := . }}
+    {{- if not (reflect.IsSlice .) }}{{ $names = slice . }}{{ end }}
+    <div class="article__artifact">
+      {{- range $names }}
+      {{ partial (printf "visuals/%s.html" .) $ }}
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- /* Who built what, at the very bottom (front matter `contribution:`). */}}
+    {{ partial "contribution.html" . }}
     {{- if .Params.levels }}
     {{ partial "competencies.html" . }}
     {{- end }}

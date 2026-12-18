@@ -1,6 +1,6 @@
 ---
 title: "Medium-scale architecture"
-kind: "UniCab · CSC-324 · Basic · Development"
+kind: "UniCab, CSC-324, Basic, Development"
 diagram: "backend-layers"
 ---
 

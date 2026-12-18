@@ -20,7 +20,7 @@ _partials/visuals/) gets a second column with that picture and its numbers.
     <p class="project__summary">{{ . | markdownify }}</p>
     {{- end }}
     {{- with $p.Params.role }}
-    <p class="project__role"><strong>My role:</strong> {{ . }}{{ with $p.Params.team }} · {{ . }}{{ end }}</p>
+    <p class="project__role"><strong>My role:</strong> {{ . }}</p>
     {{- end }}
     {{- with $p.Params.highlights }}
     <ul class="checklist">

@@ -1,0 +1,8 @@
+{{- /*
+Puts one of _partials/visuals/ in the middle of a page's text, where the
+shortcode is written:  {{< visual "dev-pipeline" >}}
+(Front matter `artifact:` puts visuals after the text, `diagram:` beside it.)
+*/ -}}
+<div class="text-visual">
+  {{ partial (printf "visuals/%s.html" (.Get 0)) .Page }}
+</div>

@@ -8,16 +8,9 @@ when: "Fall 2026"
 role: "Backend developer"
 team: "Team of three"
 summary: "Without a car, getting off campus in Grinnell means asking around in group chats for a ride. UniCab puts it all in one place: drivers post trips they're already taking, riders ask for a seat, and once the driver accepts, the two of them get a chat to sort out the details."
-highlights:
-  - "Run the app's Supabase backend: the PostgreSQL tables, the rules for who can see what, and the database functions the app calls to post rides, book seats and chat."
-  - "Built round-trip booking: riders can book the way there, the way back or both, with seats counted separately for each leg."
-  - "Built search across every ride: destinations within 10 miles of where you're going, served a page at a time for infinite scroll."
-  - "Keep 380+ automated backend tests that run on every pull request with GitHub Actions."
 stack: ["Swift", "SwiftUI", "Supabase", "PostgreSQL", "Python", "pytest", "GitHub Actions"]
 visual: "route-map"   # the picture beside the card on the home page (layouts/_partials/visuals/)
 stats:
-  - value: "380+"
-    label: "automated backend tests"
   - value: "3"
     label: "people on the team"
 ---

@@ -1,0 +1,44 @@
+{{- /*
+An artifact in the Testing technologies write-up, after the paragraph about the
+two bugs (`{{< visual "hypothesis-bugs" >}}`): the real output of Hypothesis's
+first run on the ride-search helpers, December 17, 2026, against the team
+project with the dev profile (20 examples per test). The command was
+.venv/bin/python -m pytest test_search_helper_properties.py -v -p no:cacheprovider --hypothesis-show-statistics
+in CodeBase/Supabase/property_tests. The text is copied from that run; only the
+lines in between are left out (…), and the line starting with # is a note. Of
+the run's 7 failures, 5 were the underflow, 1 the empty place name, and 1 a
+mistake in a test (it sent text that isn't valid JSON), fixed the same day.
+*/ -}}
+<figure class="termcard">
+  <figcaption class="termcard__head">
+    <span class="termcard__title">The two bugs Hypothesis found</span>
+  </figcaption>
+
+  <div class="termcard__window">
+    <div class="termcard__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+    <pre class="termcard__out"><code><span class="termcard__cmd">$ python -m pytest test_search_helper_properties.py -v --hypothesis-show-statistics</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__dim">__________ DistanceProperties.test_a_place_is_zero_miles_from_itself ___________</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__src">    self.assertEqual(self.distance(a, a), 0)</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__err">E   AssertionError: False is not true : Expected success, got &lt;Response 400: {"code":"22003","details":null,"hint":null,"message":"value out of range: underflow"}&gt;</span>
+<span class="termcard__err">E   Falsifying example: test_a_place_is_zero_miles_from_itself(</span>
+<span class="termcard__err">E       self=&lt;test_search_helper_properties.DistanceProperties testMethod=test_a_place_is_zero_miles_from_itself&gt;,</span>
+<span class="termcard__err">E       a=(5e-324, 0.0),</span>
+<span class="termcard__err">E   )</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__dim">______ MatchingProperties.test_places_with_nothing_in_common_do_not_match ______</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__src">    self.assertFalse(self.goes_to(f"{ride_place}, Grinnell", NO_POSITION,</span>
+<span class="termcard__err">E   AssertionError: True is not false</span>
+<span class="termcard__err">E   Falsifying example: test_places_with_nothing_in_common_do_not_match(</span>
+<span class="termcard__err">E       self=&lt;test_search_helper_properties.MatchingProperties testMethod=test_places_with_nothing_in_common_do_not_match&gt;,</span>
+<span class="termcard__err">E       ride_place='',</span>
+<span class="termcard__err">E       searched_place='x',  # or any other generated value</span>
+<span class="termcard__err">E   )</span>
+<span class="termcard__dim">…</span>
+<span class="termcard__dim"># 4 more tests hit the same underflow; 1 failure was a mistake in a test, fixed that day</span>
+<span class="termcard__fail">7 failed</span>, <span class="termcard__pass">7 passed</span> in 305.33s (0:05:05)</code></pre>
+  </div>
+</figure>

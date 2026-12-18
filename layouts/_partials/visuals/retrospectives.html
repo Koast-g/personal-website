@@ -1,0 +1,47 @@
+{{- /*
+The artifact under the Process write-up (`artifact: "retrospectives"`): the
+team's six sprint retrospectives (Deliverables/Retrospective/Sprint 1 and
+Deliverables/Retrospectives Sprint 2) as a table, one row each. A row gives
+the answer to "Did the team accomplish its goals?" and to "How does our team
+process change?", in short. Sprints 2.2 and 2.3 didn't answer yes or no: they
+list what was done and what was still in progress, so they show as "Partially".
+*/ -}}
+{{- $sprints := slice
+  (dict "sprint" "1.1" "verdict" "yes" "why" "We had a working base for both the front end and the backend."
+        "next" "Stabilize the backend first, so the front end could keep developing with fewer interruptions.")
+  (dict "sprint" "1.2" "verdict" "no" "why" "Most of us had little time that week."
+        "next" "Take on a bigger workload in Sprint 1.3.")
+  (dict "sprint" "1.3" "verdict" "partial" "why" "A break week fell in the middle, and there were issues in the code review process."
+        "next" "Name our actual priorities: the quality of messages over the feed.")
+  (dict "sprint" "2.1" "verdict" "yes" "why" "We set a realistic number of goals for the week and met them."
+        "next" "Move from app development toward individual competency work, still meeting twice a week.")
+  (dict "sprint" "2.2" "verdict" "partial" "why" "Everyone set up a portfolio, but there wasn’t time to finish the feed and the profile setup page."
+        "next" "Focus on competencies while finishing the remaining app tasks and reviewing each other’s pull requests.")
+  (dict "sprint" "2.3" "verdict" "partial" "why" "Some competency work was finished, but the profile setup was still in progress."
+        "next" "Prepare the internal presentation, with a part for each of us.")
+}}
+{{- $words := dict "yes" "Yes" "no" "No" "partial" "Partially" }}
+<figure class="retros">
+  <figcaption class="retros__title">Our six sprint retrospectives</figcaption>
+
+  <table class="retros__table">
+    <thead>
+      <tr>
+        <th scope="col">Sprint</th>
+        <th scope="col">Met our goals?</th>
+        <th scope="col">What happened</th>
+        <th scope="col">What we changed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $sprints }}
+      <tr>
+        <th scope="row" class="retros__sprint">{{ .sprint }}</th>
+        <td class="retros__verdict retros__verdict--{{ .verdict }}"><span class="retros__mark" aria-hidden="true"></span>{{ index $words .verdict }}</td>
+        <td class="retros__why" data-label="What happened">{{ .why }}</td>
+        <td class="retros__next" data-label="What we changed">{{ .next }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</figure>

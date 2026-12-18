@@ -1,0 +1,18 @@
+{{- /*
+The contribution statement at the bottom of a competency page (front matter
+`contribution:`, a list of {who, text, kind}): who built what. `kind: "ai"`
+marks a generative AI tool, which gets its own colour.
+*/ -}}
+{{- with .Params.contribution }}
+<section class="contribution" aria-labelledby="contribution-title">
+  <h2 class="contribution__title" id="contribution-title">Contribution</h2>
+  <div class="contribution__card">
+    {{- range . }}
+    <div class="contribution__row">
+      <span class="contribution__who{{ if eq .kind "ai" }} contribution__who--ai{{ end }}">{{ .who }}</span>
+      <p class="contribution__text">{{ .text | markdownify }}</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

@@ -1,0 +1,37 @@
+{{- /*
+The artifact under the Prototyping write-up (`artifact: "paper-prototype"`):
+the team's paper prototype from September 2026 (Deliverables/ProjectPitch/
+Prototypes/PaperPrototype.pdf), one card per hand-drawn screen, each saying
+what it shows. The yellow sticky notes were the pop-ups, swapped onto a
+screen during a test. A screen opens full size in a new tab. Images: static/images/paper-prototype/.
+*/ -}}
+{{- $screens := slice
+  (dict "n" 1 "title" "The ride feed" "text" "All, Offering and Requesting tabs, with a card for each ride: from, to, when and seats.")
+  (dict "n" 2 "title" "Offering as a non-driver" "text" "Tapping Offer Ride without being a registered driver brings up a warning and a Become a Driver button.")
+  (dict "n" 3 "title" "Offer, request, respond" "text" "The Service tab: offer a ride, request one, and accept or decline the requests you receive.")
+  (dict "n" 4 "title" "Finding a ride" "text" "A rider enters where they’re going, then finds or requests a ride.")
+  (dict "n" 5 "title" "A duplicate request" "text" "Requesting a ride you already asked for warns you first and asks whether to go on.")
+  (dict "n" 6 "title" "The menu" "text" "Account, ride history, friends, help, settings and log out, one tap away.")
+  (dict "n" 7 "title" "Your account" "text" "Photo, name and email, with a Verified badge other students can trust.")
+  (dict "n" 8 "title" "Personal info" "text" "The details behind the profile, with checks next to the verified phone number and email.")
+}}
+<figure class="proto">
+  <figcaption class="proto__title">The paper prototype, screen by screen</figcaption>
+
+  <ol class="proto__grid">
+    {{- range $screens }}
+    {{- $img := printf "images/paper-prototype/screen-%d.jpg" .n }}
+    {{- $full := printf "images/paper-prototype/screen-%d-full.jpg" .n }}
+    <li class="proto__card">
+      <a class="proto__shot" href="{{ $full | relURL }}" target="_blank" rel="noopener">
+        <img src="{{ $img | relURL }}" width="438" height="760" loading="lazy"
+             alt="Paper prototype screen {{ .n }}: {{ .title }}. {{ .text }}">
+        <span class="visually-hidden">(opens full size in a new tab)</span>
+      </a>
+      <span class="proto__num">Screen {{ .n }}</span>
+      <span class="proto__name">{{ .title }}</span>
+      <span class="proto__text">{{ .text }}</span>
+    </li>
+    {{- end }}
+  </ol>
+</figure>

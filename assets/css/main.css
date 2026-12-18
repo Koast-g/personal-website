@@ -2202,6 +2202,119 @@ a.contact-item:hover {
   max-width: 420px;
 }
 
+/* A page with an artifact (front matter `artifact:`): it comes after the text,
+   as wide as the text. */
+.article__artifact {
+  max-width: 68ch;
+  margin-top: 2.25rem;
+}
+
+/* Several artifacts stack with a gap: a grid gap, which the cards' own
+   margin: 0 can't cancel. */
+.article__artifact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+/* A page that has only artifacts so far: no gap above the first. */
+.article__body > .article__artifact:first-child {
+  margin-top: 0;
+}
+
+/* The contribution statement at the bottom of a competency page
+   (_partials/contribution.html): a heading like the text's, then a card with one
+   row per contributor, the name in a pill (amber for an AI tool). */
+.contribution {
+  max-width: 68ch;
+  margin-top: 2.6rem;
+}
+
+.contribution__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+
+.contribution__card {
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  overflow: hidden;
+}
+
+.contribution__row {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+}
+
+.contribution__row + .contribution__row {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 700px) {
+  .contribution__row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 18px;
+  }
+}
+
+.contribution__who {
+  justify-self: start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.contribution__who--ai {
+  background: color-mix(in srgb, var(--sun) 22%, white);
+  color: #6b4700;
+}
+
+.contribution__text {
+  margin: 0;
+  color: var(--ink);
+}
+
+.article__body--wide .contribution {
+  max-width: none;
+}
+
+/* A visual in the middle of the text (the `visual` shortcode). The text's
+   list styles mustn't reach the pipeline's steps. */
+.text-visual {
+  margin: 1.9rem 0;
+}
+
+.prose .pipeline__steps {
+  padding-left: 0;
+}
+
+.prose .pipeline__step + .pipeline__step {
+  margin-top: 0;
+}
+
+/* A page with `wide: true` (every competency page, through its section's
+   cascade): the text, its artifact and its diagram use the page's full width. */
+.article__body--wide .prose,
+.article__body--wide .article__artifact {
+  max-width: none;
+}
+
+@media (min-width: 980px) {
+  .article__body--wide .article__split {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 330px);
+  }
+}
+
 /* The backend's layers (_partials/visuals/backend-layers.html). */
 .layers {
   --layers-bg: color-mix(in srgb, var(--zone-twilight) 55%, white);
@@ -2325,6 +2438,1162 @@ a.contact-item:hover {
   transform: translate(calc(50% + 0.9px), -50%);
 }
 
+/* The backend's test coverage (_partials/visuals/backend-coverage.html): a card
+   in the layers diagram's style, with the test counts, the coverage table (a bar
+   under each measure, filled to its --p) and the fully covered parts. */
+.covstats {
+  margin: 0;
+  padding: 16px 16px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.covstats__head {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.covstats__tag,
+.covstats__label,
+.covstats__table caption {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.covstats__title {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.covstats__when {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.covstats__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.covstats__tile {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 9px 10px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+.covstats__tile dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.covstats__tile dt {
+  margin-top: 2px;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+/* Separate borders, so the table itself can have rounded corners. */
+.covstats__table {
+  width: 100%;
+  margin: 0 0 14px;
+  border: 1.5px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.covstats__tag,
+.covstats__label {
+  display: block;
+}
+
+/* A caption stays a caption (not a block), so it sits above the table's border. */
+.covstats__table caption {
+  caption-side: top;
+  padding-bottom: 6px;
+  text-align: left;
+}
+
+.covstats__table thead th {
+  padding: 8px 10px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.covstats__table thead th:first-child {
+  text-align: left;
+}
+
+.covstats__table tbody th,
+.covstats__table tbody td {
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.covstats__table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+}
+
+.covstats__table tbody td {
+  color: var(--ink-soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.covstats__table td.covstats__pct {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--accent-on-light);
+}
+
+/* The bar under a measure: blue up to its share, pale after. */
+.covstats__bar {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--accent-on-light) var(--p), var(--line) var(--p));
+}
+
+.covstats__group {
+  margin-bottom: 14px;
+}
+
+/* No gap under the card's last part. */
+.covstats > :last-child {
+  margin-bottom: 0;
+}
+
+/* The survey beside the Needfinding write-up (_partials/visuals/needfinding-stats.html):
+   the covstats card's look; big shares with what they count, and the trust
+   question as one bar per group (yes, maybe, no). */
+.needstats {
+  margin: 0;
+  padding: 16px 16px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.needstats__head {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.needstats__tag,
+.needstats__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.needstats__title {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.needstats__group {
+  margin-bottom: 14px;
+}
+
+.needstats__group:last-child {
+  margin-bottom: 0;
+}
+
+.needstats__rows {
+  margin: 6px 0 0;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+.needstats__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.needstats__row + .needstats__row {
+  border-top: 1px solid var(--line);
+}
+
+.needstats__row dt {
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.needstats__row dt span {
+  color: var(--ink-soft);
+}
+
+.needstats__row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--accent-on-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.needstats__trust {
+  margin-top: 8px;
+  padding: 9px 12px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.needstats__who {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.needstats__who span {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.needstats__bar {
+  display: flex;
+  height: 10px;
+  margin: 6px 0 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--line);
+}
+
+.needstats__yes { background: var(--accent-on-light); }
+.needstats__maybe { background: color-mix(in srgb, var(--accent-on-light) 45%, white); }
+.needstats__no { background: #e4e9ee; }
+
+.needstats__nums {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.needstats__nums b {
+  color: var(--accent-on-light);
+}
+
+.needstats__nums i {
+  font-style: normal;
+  color: color-mix(in srgb, var(--accent-on-light) 75%, white);
+}
+
+/* The paper prototype under the Prototyping write-up
+   (_partials/visuals/paper-prototype.html): a card in the covstats look with
+   one card per screen (the scan, its number, its name and a line on what it
+   shows). Four across on wide
+   screens, two on phones. */
+.proto {
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.proto__title {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.proto__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .proto__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.proto__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+.proto__shot {
+  display: block;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f4f4f2;
+}
+
+/* The scans differ a little in shape; one shape for all keeps the rows lined
+   up (cover trims only the paper's white edge). */
+.proto__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.565;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.proto__shot:hover img,
+.proto__shot:focus-visible img {
+  transform: scale(1.03);
+}
+
+.proto__num {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.proto__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.proto__text {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* Inside the text column (prose) the list styles mustn't reach the grid. */
+.prose .proto__grid { padding-left: 0; }
+.prose .proto__card + .proto__card { margin-top: 0; }
+
+/* The personas under the Ideation write-up (_partials/visuals/personas.html):
+   a card in the covstats look holding the pitch deck's three personas, each
+   drawn like the paper prototype's screen cards, with an icon where the slide
+   had a photo. Three across on wide screens, one above the other on narrower
+   ones. */
+.personas {
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.personas__title {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.personas__grid {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 860px) {
+  .personas__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.persona {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 22px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+/* Where the slide had a photo: a round badge with the persona's icon. */
+.persona__art {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 92px;
+  height: 92px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--accent-on-light);
+}
+
+.persona__art .icon {
+  width: 48px;
+  height: 48px;
+}
+
+.persona__role {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.persona__name {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.persona__facts {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.persona__facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.persona__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--chip-ink);
+}
+
+.persona__icon .icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Inside the text column (prose) the list styles mustn't reach the cards. */
+.prose .personas__grid,
+.prose .persona__facts { padding-left: 0; }
+.prose .persona + .persona,
+.prose .persona__facts li + li { margin-top: 0; }
+
+/* The retrospectives under the Process write-up
+   (_partials/visuals/retrospectives.html): a table in the covstats look, one
+   row per sprint: whether the team met its goals, what happened, and what it
+   changed next. The mark beside the answer is full for yes, half full for
+   partially and empty for no. On phones each row becomes a block. */
+.retros {
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.retros__title {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Separate borders, so the table itself can have rounded corners. */
+.retros__table {
+  width: 100%;
+  margin: 0;
+  border: 1.5px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+.retros__table thead th {
+  padding: 12px 18px 10px;
+  border-bottom: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--chip) 45%, white);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.retros__table thead th:first-child {
+  border-top-left-radius: 13px;
+}
+
+.retros__table thead th:last-child {
+  border-top-right-radius: 13px;
+}
+
+.retros__table tbody th,
+.retros__table tbody td {
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.retros__table tbody tr:first-child > * {
+  border-top: 0;
+}
+
+.retros__sprint {
+  width: 1%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-on-light);
+  white-space: nowrap;
+}
+
+.retros__verdict {
+  width: 1%;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.retros__mark {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border: 2px solid var(--accent-on-light);
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.retros__verdict--yes .retros__mark {
+  background: var(--accent-on-light);
+}
+
+.retros__verdict--partial .retros__mark {
+  background: linear-gradient(90deg, var(--accent-on-light) 50%, transparent 50%);
+}
+
+.retros__verdict--no {
+  color: var(--ink-soft);
+}
+
+.retros__verdict--no .retros__mark {
+  border-color: #b9c6d1;
+}
+
+.retros__why {
+  width: 44%;
+  color: var(--ink);
+}
+
+.retros__next {
+  color: var(--ink-soft);
+}
+
+/* On phones each sprint becomes a block: the sprint and its answer on one
+   line, then the two texts, each under its column's name. */
+@media (max-width: 759px) {
+  .retros__table,
+  .retros__table tbody,
+  .retros__table tr,
+  .retros__table tbody th,
+  .retros__table tbody td {
+    display: block;
+    width: auto;
+  }
+
+  .retros__table thead {
+    display: none;
+  }
+
+  .retros__table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .retros__table tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .retros__table tbody th,
+  .retros__table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .retros__sprint::before {
+    content: "Sprint ";
+  }
+
+  .retros__why,
+  .retros__next {
+    flex-basis: 100%;
+  }
+
+  .retros__why::before,
+  .retros__next::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-on-light);
+  }
+}
+
+/* The round-trip thread under the Collaboration write-up
+   (_partials/visuals/round-trip-thread.html): the GitHub conversation that
+   designed round-trip booking, as a timeline. Each step is a card hanging from
+   its author's initial on the line: down the left side on narrow screens, and
+   four across the top on wide ones. A pull request's merge is the card's foot. */
+.thread {
+  --thread-panel: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: var(--thread-panel);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.thread__title {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.thread__events {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The line, down through the initials. */
+.thread__events::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 17px;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.thread__event {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+}
+
+@media (min-width: 980px) {
+  .thread__events {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  /* On wide screens the line runs across the top instead, through the
+     initials, each centred over its card: from the middle of the first
+     column to the middle of the last. */
+  .thread__events::before {
+    top: 17px;
+    right: calc((100% - 3 * 18px) / 8);
+    bottom: auto;
+    left: calc((100% - 3 * 18px) / 8);
+    width: auto;
+    height: 2px;
+  }
+
+  .thread__event {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+  }
+
+  .thread__avatar {
+    justify-self: center;
+  }
+}
+
+.thread__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--chip-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 0 0 5px var(--thread-panel);
+}
+
+.thread__avatar--me {
+  background: var(--accent-on-light);
+  color: #ffffff;
+}
+
+.thread__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+.thread__card > * {
+  margin: 0;
+}
+
+.thread__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.thread__meta b,
+.thread__merged b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.thread__meta time {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.thread__name {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.thread__name .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--accent-on-light);
+}
+
+.thread__text {
+  color: var(--ink-soft);
+}
+
+.thread__quote {
+  padding-left: 12px;
+  border-left: 3px solid var(--accent-on-light);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.thread__points {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.thread__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.thread__points .icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--accent-on-light);
+}
+
+/* The merge, at the foot of a pull request's card. */
+.thread__merged {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.thread__merged .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent-on-light);
+}
+
+.prose .thread__events,
+.prose .thread__points { padding-left: 0; }
+.prose .thread__event + .thread__event,
+.prose .thread__points li + li { margin-top: 0; }
+
+/* A real test run (_partials/visuals/search-test-failure.html): the covstats
+   card's look, holding a terminal window in the code blocks' colors. A line too
+   long for the window wraps instead of scrolling. */
+.termcard {
+  margin: 0;
+  padding: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.termcard__head {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.termcard__tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.termcard__title {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.termcard__window {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--zone-abyssal);
+  box-shadow: 0 14px 28px -20px rgb(var(--shadow) / 0.8);
+}
+
+/* The window's title bar, with its three dots. */
+.termcard__bar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.termcard__bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--on-dark) 22%, transparent);
+}
+
+.termcard__out {
+  margin: 0;
+  padding: 12px 13px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--on-dark);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.termcard__out code {
+  padding: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* A termcard in the middle of the text (the `visual` shortcode): the text's
+   code-block styles mustn't reach its window. */
+.prose .termcard__out {
+  padding: 12px 13px 14px;
+  border-radius: 0;
+}
+
+.prose .termcard__out code {
+  font-size: inherit;
+}
+
+/* The development pipeline (_partials/visuals/dev-pipeline.html): five steps
+   in a row, an arrow between each, the covstats card's look; on narrower
+   screens the steps stack and the arrows point down. */
+.pipeline {
+  margin: 0;
+  padding: 16px 16px 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.pipeline__head {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.pipeline__tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.pipeline__title {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pipeline__steps {
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .pipeline__steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+.pipeline__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 11px 13px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+/* The arrow to the next step: down when stacked, right when in a row. */
+.pipeline__step + .pipeline__step::before {
+  content: "";
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--accent-on-light);
+  border-bottom: 2px solid var(--accent-on-light);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@media (min-width: 900px) {
+  .pipeline__step + .pipeline__step::before {
+    top: 50%;
+    left: -17px;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+}
+
+.pipeline__stage {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-on-light);
+}
+
+.pipeline__tool {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.pipeline__what {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* Whether a person or GitHub does the step. */
+.pipeline__mode {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-ink);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.pipeline__what + .pipeline__mode {
+  margin-top: 6px;
+}
+
+.pipeline__mode--hand {
+  background: color-mix(in srgb, var(--sun) 22%, white);
+  color: #6b4700;
+}
+
+.termcard__cmd { color: #ffc94d; }
+.termcard__dim { color: #7f97ad; }
+.termcard__src { color: #a8d4ff; }
+.termcard__err { color: #ffb4a2; }
+.termcard__fail { color: #ff8a80; font-weight: 700; }
+.termcard__pass { color: #9fe3c3; }
+
+.covstats__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.covstats__chips li {
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-ink);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
 
 .prose h2 {
   margin: 2.6rem 0 1rem;
@@ -2403,7 +3672,8 @@ a.contact-item:hover {
   user-select: none;
 }
 
-.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr {
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr,
+.chroma .ow, .chroma .nd {
   color: #ffc94d;
 }
 
@@ -2642,23 +3912,38 @@ a.contact-item:hover {
   height: 1.1em;
 }
 
-/* A posted write-up: a solid card that lifts on hover. */
+/* A posted write-up: a solid card that lifts on hover and, like a link in the
+   menu bar, fills with the sun's yellow, its text turning dark. */
 .comp-card--ready {
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent-on-light);
   background: var(--card);
   box-shadow: 0 1px 2px rgb(var(--shadow) / 0.05), 0 14px 30px -20px rgb(var(--shadow) / 0.35);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.comp-card--ready .comp-card__name,
+.comp-card--ready .comp-card__status {
+  transition: color 0.2s ease;
 }
 
 .comp-card--ready .comp-card__status {
   color: var(--accent-on-light);
 }
 
-.comp-card--ready:hover {
-  border-color: var(--accent-on-light);
+.comp-card--ready:hover,
+.comp-card--ready:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
   box-shadow: 0 1px 2px rgb(var(--shadow) / 0.05), 0 20px 36px -20px rgb(var(--shadow) / 0.45);
   transform: translateY(-2px);
+}
+
+.comp-card--ready:hover .comp-card__name,
+.comp-card--ready:hover .comp-card__status,
+.comp-card--ready:focus-visible .comp-card__name,
+.comp-card--ready:focus-visible .comp-card__status {
+  color: var(--on-accent);
 }
 
 /* Not posted yet. */
@@ -2898,4 +4183,62 @@ html.js .reveal.is-visible {
   .route-map__car {
     display: none;
   }
+}
+
+/* The sources under a write-up built on outside sources
+   (_partials/visuals/sources.html): a reference list, one source per line,
+   each citation followed by its link. Lines wrap with a hanging indent, as in
+   a reference list. The card matches the retrospectives table. */
+.sources {
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--zone-twilight) 55%, white);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.sources__title {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sources__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 10px 22px -18px rgb(var(--shadow) / 0.5);
+}
+
+.sources__item {
+  margin: 0;
+  padding: 12px 18px 12px calc(18px + 1.5em);
+  border-top: 1px solid var(--line);
+  text-indent: -1.5em;
+  color: var(--ink);
+}
+
+.sources__item:first-child {
+  border-top: 0;
+}
+
+/* The link after each citation: long, so it may break anywhere. */
+.sources__link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-on-light);
+  overflow-wrap: anywhere;
+}
+
+.sources__link:hover,
+.sources__link:focus-visible {
+  text-decoration: underline;
 }

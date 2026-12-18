@@ -1,6 +1,12 @@
 ---
 title: "Domain-specific architecture"
-kind: "UniCab · CSC-324 · Advanced · Development"
+kind: "UniCab, CSC-324, Advanced, Development"
+contribution:
+  - who: "Me"
+    text: "My role was to establish the intended behavior, design the data access rules, guide the implementation, and verify that the resulting system followed the requirements."
+  - who: "Claude Code"
+    kind: "ai"
+    text: "Claude Code played a significant part in implementing much of the SQL and test code."
 ---
 
 ## The code
@@ -122,4 +128,6 @@ Furthermore, unlike other applications that have a custom backend server between
 
 For example, students cannot directly change their `class_year`, `onboarded`, or `avatar_url` fields. Instead, specific database functions provide controlled ways to make these changes. The `complete_onboarding()` function handles the initial setup of a student’s profile. The function checks the submitted information and then saves it to both the public and the private profile. These two operations are handled within a single database transaction, which ensures that the profile setup either completes successfully or fails without saving anything. The function also identifies the student by the user ID from their verified authentication token (`auth.uid()`), rather than relying on an ID sent by the application. We use `SECURITY DEFINER` to allow the function to perform the required database operations even though students do not have direct access to them. Lastly, setting a fixed, empty `search_path` and writing out full table names (such as `public.profiles`) prevents the function from being tricked into using the wrong objects.
 
-A similar approach is also applied to the storage of profile pictures. Supabase Storage manages our avatars through a private storage bucket with its own access policies.
+A similar approach is also applied to the storage of profile pictures. Supabase Storage manages our avatars through a private storage bucket with its own access policies. Students can view profile pictures when signed in, but they can only upload, replace, or delete files in their own folder, which is named after their user ID. We also restricted uploads to four image formats (JPEG, PNG, WebP, and HEIC) and a maximum size of 5 MB. Each student’s photo is always saved at the same path in their folder, so uploading a new photo replaces the existing one. The `set_my_avatar()` function checks that the file belongs to the authenticated student and actually exists before allowing its path to be saved in their profile. This prevents students from linking their profile to another person’s photo or to a file that does not exist.
+
+All of these architectural choices address crucial problems of secure app development. We protect students’ personal information, maintain their profiles, prevent users from bypassing account validation, and avoid incomplete onboarding and unauthorized file access. All of the rules are enforced at the database and storage level. I also developed tests for these behaviors, including tests that check that birthdays remain private and that students cannot modify another student’s files.
